@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sql-antacid"
+version = "0.1.0"
+description = "AI chatbot that generates SQL from natural language and repairs the first draft with small language models."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "sqlglot>=25.0",
+    "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+# Heavy, GPU-oriented dependencies: needed to run BAM/SAM/LOM.
+slm = ["torch>=2.2", "transformers>=4.44"]
+# Needed for retrieval-augmented examples.
+rag = ["chromadb>=0.5", "sentence-transformers>=3.0"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sql_antacid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompts are verbatim copies of the SLM training prompts; do not reflow.
+"src/sql_antacid/prompts/slm.py" = ["E501"]

@@ -85,6 +85,29 @@ Response:
 
 Also planned: `GET /health`.
 
+## Web app
+
+`web/sqlantacid` is the chatbot front end: Laravel 13 + Inertia + React (TypeScript, Tailwind, shadcn/ui).
+
+```
+Browser ──► Laravel (web/sqlantacid) ──► Python API (FastAPI, port 8001) ──► Gemini + BAM/SAM/LOM
+```
+
+- The user pastes `CREATE TABLE` statements, optionally adds evidence, asks a question, and gets SQL back.
+- Guests can chat; signed-in users (register/login) also get their chats saved and listed under **Recents** in the sidebar.
+- Laravel calls the Python service server-side, so the service URL is never exposed to the browser. Configure it with `SQL_ANTACID_API_URL`.
+- Responses are not streamed yet.
+
+```bash
+cd web/sqlantacid
+composer install && npm install
+cp .env.example .env && php artisan key:generate    # set DB_* and SQL_ANTACID_API_URL
+php artisan migrate
+composer dev                                         # Laravel + queue + Vite
+```
+
+Run the Python API on port 8001 (`uvicorn sql_antacid.api.app:create_app --factory --port 8001`) so it does not clash with `php artisan serve` on 8000. Tests: `composer test` (needs PHP's `pdo_sqlite`) and `npm run types:check`.
+
 ## Getting started
 
 Requirements: Python 3.11+, a CUDA GPU for the three SLMs, and a Google Gemini API key.
@@ -109,6 +132,7 @@ Add `?debug=true` to `/generate-sql` to also get the intermediate SQL and SR fro
 - [x] RAG retriever (ChromaDB)
 - [x] Pipeline orchestration and FastAPI service
 - [x] Unit tests with fake models
+- [x] Laravel + React chat web app (guest chat, auth, saved history)
 - [ ] End-to-end run against the real Gemini API and SLMs
 - [ ] Knowledge-base build script
 - [ ] Streaming of the final SQL

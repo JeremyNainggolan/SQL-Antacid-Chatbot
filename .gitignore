@@ -7,3 +7,9 @@ __pycache__/
 # Model weights and vector stores are never committed
 /models/
 /knowledge_base/
+
+# Published paper (publisher copyright, kept locally only)
+docs/TASI-2526-113-Paper.pdf
+
+# Local copy of the prototype evaluation scripts (reference only)
+/temp_sources/

@@ -31,7 +31,7 @@ Success: running the four scenarios on BIRD dev produces Table III/V/VI-style nu
 ## Anti-goals
 
 - Committing datasets, databases, the Chroma DB, model weights or run outputs.
-- Committing `mahasiswa.sqlite` or anything derived from it: its origin is unconfirmed and it may hold real student records.
+- Committing `mahasiswa.sqlite`: it is the Indonesia2SQL authors' database, which their Hugging Face repo does not ship and which has no stated license, so it is not ours to redistribute.
 - Quietly changing what the paper measured (prompts, decoding, latency path) so the numbers stop being comparable.
 
 ## Constraints
@@ -81,7 +81,7 @@ tests/eval/            # unit tests with fakes and a tiny SQLite fixture
 ### Datasets
 
 - **BIRD:** `download` fetches the official `https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip` (the set the paper used) into a data dir from config (default `data/`, git-ignored). The dataset path is configurable, so the cleaned `birdsql/bird_sql_dev_20251106` can be pointed at later. Difficulty labels come from `difficulty.py` (port of the prototype's `datasets/bird/relabel.py`); output must reproduce the prototype's `dev_relabeled.json` counts (Easy 112 / Medium 786 / Hard 287 / Extra 349).
-- **Indonesia2SQL:** the public Hugging Face CSV (`candraadiputra/DatasetIndonesia2SQL`, 499 rows) has no database and broken SQL rows, so EX cannot be computed from it. `eval/` reads the prototype's cleaned set (`indonesian2sql_labelled.json`, 457 items with evidence and difficulty, BIRD-shaped) and `mahasiswa.sqlite` from local paths set in config. The README links the Hugging Face source and explains the cleaning gap (paper says 499; the cleaned set used has 457).
+- **Indonesia2SQL:** the public Hugging Face CSV (`candraadiputra/DatasetIndonesia2SQL`, 499 rows) has no database and broken SQL rows, so EX cannot be computed from it. `eval/` reads the prototype's cleaned set (`indonesian2sql_labelled.json`, 457 items with evidence and difficulty, BIRD-shaped) and `mahasiswa.sqlite` (the Indonesia2SQL authors' database, obtained separately from the Hugging Face CSV) from local paths set in config. The README links the Hugging Face source and explains the cleaning gap (paper says 499; the cleaned set used has 457).
 
 ### Knowledge base
 
@@ -133,5 +133,5 @@ An `[eval]` extra in `pyproject.toml` only if something beyond `[slm,rag]` is ne
 
 ## Open items for the user
 
-- Where `mahasiswa.sqlite` data came from, and whether the cleaned 457-item Indonesian set can ever be published.
+- Whether the cleaned 457-item Indonesian set can ever be published (depends on the Indonesia2SQL authors' terms).
 - Whether the KB build script should later move into the chatbot package (the chatbot also needs a KB when `RAG_ENABLED=true`).

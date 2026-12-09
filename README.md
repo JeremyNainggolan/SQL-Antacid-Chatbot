@@ -138,4 +138,14 @@ Developer and AI-assistant conventions live in [CLAUDE.md](CLAUDE.md).
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE).
+
+The fine-tuned models are not covered by the MIT License. Each carries the license of its training data:
+
+| Model | License |
+|-------|---------|
+| [tasi113-bam](https://huggingface.co/martvalentino/tasi113-bam) | CC BY-SA 4.0 |
+| [tasi113-sam](https://huggingface.co/martvalentino/tasi113-sam) | CC BY-SA 4.0 |
+| [tasi113-lom](https://huggingface.co/martvalentino/tasi113-lom) | CC BY-NC 4.0 (non-commercial) |
+
+Because LOM is non-commercial, running the full pipeline with these models is limited to non-commercial use. The BIRD dataset used for evaluation is CC BY-SA 4.0.

@@ -4,7 +4,15 @@ An AI chatbot that generates SQL queries from natural language, then **repairs**
 
 A single LLM pass often produces SQL that is almost right: a wrong column, a missing filter, an extra `SELECT`. SQL Antacid takes that first draft and runs it through three small language models (SLMs), each with one job, before the LLM writes the final query.
 
-> **Status:** early development. This repository is a clean rewrite of the research prototype (TASI-113). The design below is what we are building toward; see [Roadmap](#roadmap).
+> **Status:** early development. This repository is a clean rewrite of the research prototype (TASI-113). The design below is what we are building toward.
+
+## Paper
+
+This project is based on the following published paper:
+
+> Susi Eva Maria Purba, Jeremy Mart Valentino Nainggolan, Yohana Natalia Siahaan, and Liony Tamara Lewinsky. **"Performance Analysis of a Hybrid Text-to-SQL Architecture that Integrates RAG, ICRL, and SHARE."** IEEE. [IEEE Xplore](https://ieeexplore.ieee.org/document/11798909)
+
+The paper evaluates a hybrid Text-to-SQL architecture: retrieval-augmented generation (RAG) over question-SQL pairs, in-context reinforcement learning (ICRL) with validated synthetic training data, and the SHARE hierarchical self-correction framework (the BAM, SAM and LOM models used here). On queries of varying complexity, the hybrid had the highest overall execution accuracy, with a statistically significant gain over the retrieval-only baseline. Its edge over SHARE alone was not statistically significant. It was also tested on questions in Indonesian. If you use this work, please cite the paper.
 
 ## How it works
 
@@ -124,20 +132,10 @@ Models load at startup and can take a while. The first run downloads the SLMs fr
 
 Add `?debug=true` to `/generate-sql` to also get the intermediate SQL and SR from each stage.
 
-## Roadmap
-
-- [x] Project skeleton, config via environment variables
-- [x] LLM client interface with a Gemini implementation (other providers can be added later)
-- [x] SLM wrappers for BAM, SAM, LOM (Hugging Face)
-- [x] RAG retriever (ChromaDB)
-- [x] Pipeline orchestration and FastAPI service
-- [x] Unit tests with fake models
-- [x] Laravel + React chat web app (guest chat, auth, saved history)
-- [ ] End-to-end run against the real Gemini API and SLMs
-- [ ] Knowledge-base build script
-- [ ] Streaming of the final SQL
-- [ ] Evaluation script
-
 ## Contributing
 
 Developer and AI-assistant conventions live in [CLAUDE.md](CLAUDE.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

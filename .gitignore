@@ -8,8 +8,8 @@ __pycache__/
 /models/
 /knowledge_base/
 
-# Published paper (publisher copyright, kept locally only)
-docs/TASI-2526-113-Paper.pdf
+# Local docs (paper PDF, design specs), kept out of the repo
+/docs/
 
 # Local copy of the prototype evaluation scripts (reference only)
 /temp_sources/
